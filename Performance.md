@@ -12,11 +12,11 @@ $tests = [
     'KeyLighter' => function($file) {
         $content = file_get_contents($file);
 
-        $parser = new \Kadet\Highlighter\Language\PhpLanguage($content);
+        $parser = new \Kadet\Highlighter\Language\Php();
         $out = new \Kadet\Highlighter\Formatter\HtmlFormatter();
 
         $start = microtime(true);
-        $out->format($content, $parser->tokens());
+        $out->format($parser->tokenize($content));
         return (microtime(true) - $start);
     },
     'geshi' => function($file) {
