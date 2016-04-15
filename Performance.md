@@ -16,7 +16,7 @@ $tests = [
         $out = new \Kadet\Highlighter\Formatter\HtmlFormatter();
 
         $start = microtime(true);
-        $out->format($parser->tokenize($content));
+        $out->format($parser->parse($content));
         return (microtime(true) - $start);
     },
     'geshi' => function($file) {
